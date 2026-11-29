@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-label="IPv4 分片示例示意图">
+  <defs>
+    <style>
+      .bg { fill: #FCF9F4; }
+      .box { stroke: #C9B49C; stroke-width: 2; }
+      .title { font-family: "PingFang SC", "Noto Sans SC", sans-serif; font-size: 15px; fill: #6B5A48; }
+      .rowname { font-family: "PingFang SC", "Noto Sans SC", sans-serif; font-size: 14px; font-weight: 600; fill: #3F342B; }
+      .cell { font-family: "PingFang SC", "Noto Sans SC", sans-serif; font-size: 18px; fill: #3F342B; text-anchor: middle; }
+      .small { font-family: "SFMono-Regular", Menlo, monospace; font-size: 13px; fill: #6B5A48; text-anchor: middle; }
+      .note { font-family: "PingFang SC", "Noto Sans SC", sans-serif; font-size: 14px; fill: #6B5A48; }
+      .ann { font-family: "SFMono-Regular", Menlo, monospace; font-size: 16px; fill: #4A3D31; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="800" height="500" rx="18"/>
+
+  <text x="40" y="32" class="title">原始数据报 4000 B = 首部 20 B + 数据 3980 B</text>
+  <text x="40" y="54" class="title">MTU = 1500 B，每片最大数据 1480 B</text>
+
+  <!-- 原始数据报 -->
+  <text x="40" y="96" class="rowname">原始数据报</text>
+  <rect class="box" x="40" y="106" width="64" height="50" rx="6" fill="#F6E3D6"/>
+  <text x="72" y="128" class="cell">首部</text>
+  <text x="72" y="146" class="small">20 B</text>
+  <rect class="box" x="104" y="106" width="636.8" height="50" rx="6" fill="#E4EEF6"/>
+  <text x="422" y="137" class="cell">数据 3980 B</text>
+
+  <!-- 分片 1 -->
+  <text x="40" y="184" class="rowname">分片 1</text>
+  <rect class="box" x="40" y="194" width="64" height="48" rx="6" fill="#F6E3D6"/>
+  <text x="72" y="215" class="cell">首部</text>
+  <text x="72" y="233" class="small">20 B</text>
+  <rect class="box" x="104" y="194" width="236.8" height="48" rx="6" fill="#DCE8F2"/>
+  <text x="222" y="224" class="cell">数据 1480 B</text>
+  <text x="370" y="215" class="ann">总长 1500 B</text>
+  <text x="370" y="236" class="ann">偏移 0 ｜ MF = 1</text>
+
+  <!-- 分片 2 -->
+  <text x="40" y="272" class="rowname">分片 2</text>
+  <rect class="box" x="40" y="282" width="64" height="48" rx="6" fill="#F6E3D6"/>
+  <text x="72" y="303" class="cell">首部</text>
+  <text x="72" y="321" class="small">20 B</text>
+  <rect class="box" x="104" y="282" width="236.8" height="48" rx="6" fill="#DCE8F2"/>
+  <text x="222" y="312" class="cell">数据 1480 B</text>
+  <text x="370" y="303" class="ann">总长 1500 B</text>
+  <text x="370" y="324" class="ann">偏移 185 ｜ MF = 1</text>
+
+  <!-- 分片 3 -->
+  <text x="40" y="360" class="rowname">分片 3</text>
+  <rect class="box" x="40" y="370" width="64" height="48" rx="6" fill="#F6E3D6"/>
+  <text x="72" y="391" class="cell">首部</text>
+  <text x="72" y="409" class="small">20 B</text>
+  <rect class="box" x="104" y="370" width="163.2" height="48" rx="6" fill="#DCE8F2"/>
+  <text x="185" y="400" class="cell">数据 1020 B</text>
+  <text x="370" y="391" class="ann">总长 1040 B</text>
+  <text x="370" y="412" class="ann">偏移 370 ｜ MF = 0</text>
+
+  <text x="40" y="456" class="note">片偏移单位 8 B；除最后一片外，每片数据长度必须是 8 B 的整数倍。</text>
+  <text x="40" y="480" class="note">所有分片标识相同；目的主机负责重组，中间路由器不重组。</text>
+</svg>

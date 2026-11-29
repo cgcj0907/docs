@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="450" viewBox="0 0 900 450" role="img" aria-label="FTP 控制连接与数据连接示意图">
+  <defs>
+    <style>
+      .bg { fill: #FCF9F4; }
+      .box { stroke: #C9B49C; stroke-width: 2; }
+      .name { font-family: "PingFang SC", "Noto Sans SC", sans-serif; font-size: 19px; font-weight: 600; fill: #3F342B; text-anchor: middle; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", sans-serif; font-size: 16px; fill: #3F342B; text-anchor: middle; }
+      .note { font-family: "PingFang SC", "Noto Sans SC", sans-serif; font-size: 14px; fill: #6B5A48; }
+      .ctrl { stroke: #A8755C; stroke-width: 2.6; fill: none; }
+      .data { stroke: #6F8FA8; stroke-width: 2.6; fill: none; stroke-dasharray: 7 5; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#A8755C"/>
+    </marker>
+    <marker id="darrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6F8FA8"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="900" height="450" rx="18"/>
+
+  <rect class="box" x="60" y="80" width="170" height="260" rx="10" fill="#F6E3D6"/>
+  <text x="145" y="116" class="name">客户端</text>
+
+  <rect class="box" x="670" y="80" width="170" height="260" rx="10" fill="#E4EEF6"/>
+  <text x="755" y="116" class="name">服务器</text>
+
+  <!-- 控制连接 -->
+  <line class="ctrl" x1="230" y1="170" x2="670" y2="170" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="450" y="148" class="label">TCP 21 控制连接（整个会话保持）</text>
+
+  <!-- 数据连接 -->
+  <line class="data" x1="230" y1="300" x2="670" y2="300" marker-start="url(#darrow)" marker-end="url(#darrow)"/>
+  <text x="450" y="278" class="label">TCP 20 数据连接（主动模式默认，按需建立，传完关闭）</text>
+
+  <text x="450" y="360" class="note" text-anchor="middle">主动模式：服务器 → 客户端数据端口</text>
+  <text x="450" y="384" class="note" text-anchor="middle">被动模式：客户端 → 服务器数据端口</text>
+  <text x="450" y="410" class="note" text-anchor="middle">控制连接与数据连接分离，属于带外传送。</text>
+  <text x="450" y="434" class="note" text-anchor="middle">数据连接方向取决于上传或下载，但连接本身仍是 TCP 双向连接。</text>
+</svg>

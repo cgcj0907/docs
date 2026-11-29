@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540" role="img" aria-label="DNS 递归查询与迭代查询示意图">
+  <defs>
+    <style>
+      .bg { fill: #FCF9F4; }
+      .box { stroke: #C9B49C; stroke-width: 2; }
+      .title { font-family: "PingFang SC", "Noto Sans SC", sans-serif; font-size: 15px; fill: #6B5A48; }
+      .name { font-family: "PingFang SC", "Noto Sans SC", sans-serif; font-size: 18px; font-weight: 600; fill: #3F342B; text-anchor: middle; }
+      .small { font-family: "SFMono-Regular", Menlo, monospace; font-size: 14px; fill: #7A6A58; text-anchor: middle; }
+      .q { stroke: #A8755C; stroke-width: 2.4; fill: none; }
+      .r { stroke: #7C9A8A; stroke-width: 2; fill: none; stroke-dasharray: 6 5; }
+      .num { font-family: "SFMono-Regular", Menlo, monospace; font-size: 17px; font-weight: 600; fill: #A8755C; }
+      .rnum { font-family: "SFMono-Regular", Menlo, monospace; font-size: 17px; font-weight: 600; fill: #5F7F6D; }
+      .note { font-family: "PingFang SC", "Noto Sans SC", sans-serif; font-size: 14px; fill: #6B5A48; }
+    </style>
+    <marker id="qarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#A8755C"/>
+    </marker>
+    <marker id="rarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7C9A8A"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="900" height="540" rx="18"/>
+
+  <text x="40" y="38" class="title">主机 → 本地 DNS：递归查询；本地 DNS → 根 / 顶级 / 权威：迭代查询</text>
+
+  <!-- 主机 -->
+  <rect class="box" x="30" y="220" width="130" height="60" rx="8" fill="#F6E3D6"/>
+  <text x="95" y="256" class="name">主机</text>
+
+  <!-- 本地域名服务器 -->
+  <rect class="box" x="210" y="220" width="150" height="60" rx="8" fill="#FBF0DC"/>
+  <text x="285" y="248" class="name">本地 DNS</text>
+  <text x="285" y="268" class="small">递归 + 缓存</text>
+
+  <!-- 根、顶级、权威 -->
+  <rect class="box" x="590" y="60" width="150" height="60" rx="8" fill="#E4EEF6"/>
+  <text x="665" y="96" class="name">根 DNS</text>
+
+  <rect class="box" x="590" y="220" width="150" height="60" rx="8" fill="#E4EEF6"/>
+  <text x="665" y="256" class="name">顶级 DNS</text>
+
+  <rect class="box" x="590" y="380" width="150" height="60" rx="8" fill="#E4EEF6"/>
+  <text x="665" y="416" class="name">权威 DNS</text>
+
+  <!-- 主机与本地：递归 -->
+  <line class="q" x1="160" y1="250" x2="210" y2="250" marker-end="url(#qarrow)"/>
+  <text x="185" y="238" class="num" text-anchor="middle">递归</text>
+
+  <!-- 本地与根：① ② -->
+  <line class="q" x1="360" y1="235" x2="590" y2="95" marker-end="url(#qarrow)"/>
+  <text x="475" y="150" class="num">①</text>
+  <line class="r" x1="590" y1="115" x2="360" y2="248" marker-end="url(#rarrow)"/>
+  <text x="515" y="205" class="rnum">②</text>
+
+  <!-- 本地与顶级：③ ④ -->
+  <line class="q" x1="360" y1="250" x2="590" y2="250" marker-end="url(#qarrow)"/>
+  <text x="475" y="240" class="num">③</text>
+  <line class="r" x1="590" y1="268" x2="360" y2="268" marker-end="url(#rarrow)"/>
+  <text x="475" y="288" class="rnum">④</text>
+
+  <!-- 本地与权威：⑤ ⑥ -->
+  <line class="q" x1="360" y1="266" x2="590" y2="405" marker-end="url(#qarrow)"/>
+  <text x="465" y="345" class="num">⑤</text>
+  <line class="r" x1="590" y1="388" x2="360" y2="282" marker-end="url(#rarrow)"/>
+  <text x="505" y="330" class="rnum">⑥</text>
+
+  <!-- 返回主机 -->
+  <line class="r" x1="210" y1="268" x2="160" y2="268" marker-end="url(#rarrow)"/>
+  <text x="185" y="290" class="rnum" text-anchor="middle">结果</text>
+
+  <text x="40" y="474" class="note">① 查询根　② 返回顶级服务器　③ 查询顶级　④ 返回权威服务器　⑤ 查询权威　⑥ 返回 IP</text>
+  <text x="40" y="498" class="note">实线：查询请求；虚线：返回线索或最终结果；本地 DNS 通常缓存解析结果并遵循 TTL。</text>
+</svg>

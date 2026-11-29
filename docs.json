@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "sequoia",
   "name": "考研笔记",
-  "description": "数据结构、计算机组成原理、高等数学、线性代数与概率论复习笔记。",
+  "description": "数据结构、计算机组成原理、操作系统、计算机网络、高等数学、线性代数与概率论复习笔记。",
   "colors": {
     "primary": "#BD5B3D",
     "light": "#DD8061",
@@ -48,6 +48,7 @@
               "data-structure/knowledge-summary/chapter-4",
               "data-structure/knowledge-summary/chapter-5",
               "data-structure/knowledge-summary/chapter-6",
+              "data-structure/knowledge-summary/chapter-7",
               "data-structure/knowledge-summary/chapter-8"
             ]
           }
@@ -67,6 +68,33 @@
               "computer-architecture/knowledge-summary/chapter-6",
               "computer-architecture/knowledge-summary/chapter-7",
               "computer-architecture/knowledge-summary/chapter-8"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "操作系统",
+        "groups": [
+          {
+            "group": "知识总结",
+            "pages": [
+              "operating-system/knowledge-summary/chapter-1",
+              "operating-system/knowledge-summary/chapter-3"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "计算机网络",
+        "groups": [
+          {
+            "group": "知识总结",
+            "pages": [
+              "computer-network/knowledge-summary/chapter-2",
+              "computer-network/knowledge-summary/chapter-3",
+              "computer-network/knowledge-summary/chapter-4",
+              "computer-network/knowledge-summary/chapter-5",
+              "computer-network/knowledge-summary/chapter-6"
             ]
           }
         ]

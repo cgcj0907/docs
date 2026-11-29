@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="TCP 三次握手与四次挥手示意图">
+  <defs>
+    <style>
+      .bg { fill: #FCF9F4; }
+      .life { stroke: #C9B49C; stroke-width: 1.5; stroke-dasharray: 5 6; }
+      .arrow { stroke: #A8755C; stroke-width: 2.4; fill: none; }
+      .name { font-family: "PingFang SC", "Noto Sans SC", sans-serif; font-size: 18px; font-weight: 600; fill: #3F342B; text-anchor: middle; }
+      .section { font-family: "PingFang SC", "Noto Sans SC", sans-serif; font-size: 16px; font-weight: 600; fill: #BD5B3D; }
+      .msg { font-family: "SFMono-Regular", Menlo, monospace; font-size: 16px; fill: #3F342B; text-anchor: middle; }
+      .state { font-family: "PingFang SC", "Noto Sans SC", sans-serif; font-size: 15px; fill: #8A7864; }
+      .note { font-family: "PingFang SC", "Noto Sans SC", sans-serif; font-size: 14px; fill: #6B5A48; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#A8755C"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="800" height="800" rx="18"/>
+
+  <text x="170" y="36" class="name">客户端</text>
+  <text x="630" y="36" class="name">服务器</text>
+
+  <line class="life" x1="170" y1="60" x2="170" y2="700"/>
+  <line class="life" x1="630" y1="60" x2="630" y2="700"/>
+
+  <!-- 三次握手 -->
+  <text x="30" y="82" class="section">三次握手</text>
+
+  <line class="arrow" x1="170" y1="115" x2="630" y2="115" marker-end="url(#arrow)"/>
+  <text x="400" y="100" class="msg">SYN=1, seq=x</text>
+  <text x="20" y="119" class="state">SYN-SENT</text>
+
+  <line class="arrow" x1="630" y1="205" x2="170" y2="205" marker-end="url(#arrow)"/>
+  <text x="400" y="184" class="msg">SYN=1, ACK=1</text>
+  <text x="400" y="202" class="msg">seq=y, ack=x+1</text>
+  <text x="650" y="209" class="state">SYN-RCVD</text>
+
+  <line class="arrow" x1="170" y1="285" x2="630" y2="285" marker-end="url(#arrow)"/>
+  <text x="400" y="270" class="msg">ACK=1, seq=x+1, ack=y+1</text>
+  <text x="400" y="318" class="state" text-anchor="middle">双方 ESTABLISHED</text>
+
+  <!-- 数据传送 -->
+  <line class="arrow" x1="170" y1="360" x2="630" y2="360" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="400" y="344" class="msg">数据传送（全双工）</text>
+
+  <!-- 四次挥手 -->
+  <text x="30" y="412" class="section">四次挥手</text>
+
+  <line class="arrow" x1="170" y1="450" x2="630" y2="450" marker-end="url(#arrow)"/>
+  <text x="400" y="435" class="msg">FIN=1, seq=u</text>
+  <text x="20" y="454" class="state">FIN-WAIT-1</text>
+
+  <line class="arrow" x1="630" y1="530" x2="170" y2="530" marker-end="url(#arrow)"/>
+  <text x="400" y="515" class="msg">ACK=1, ack=u+1</text>
+  <text x="20" y="534" class="state">FIN-WAIT-2</text>
+  <text x="650" y="534" class="state">CLOSE-WAIT</text>
+
+  <line class="arrow" x1="630" y1="610" x2="170" y2="610" marker-end="url(#arrow)"/>
+  <text x="400" y="595" class="msg">FIN=1, seq=v</text>
+  <text x="650" y="614" class="state">LAST-ACK</text>
+
+  <line class="arrow" x1="170" y1="685" x2="630" y2="685" marker-end="url(#arrow)"/>
+  <text x="400" y="670" class="msg">ACK=1, ack=v+1</text>
+  <text x="20" y="689" class="state">TIME-WAIT（2MSL）</text>
+
+  <text x="30" y="750" class="note">SYN、FIN 各消耗 1 个序号；纯 ACK 不消耗序号；第三次握手可以携带数据。</text>
+  <text x="30" y="774" class="note">B 在第二次挥手后仍可继续发送数据，因此连接释放需要四次挥手。</text>
+</svg>

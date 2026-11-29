@@ -1,6 +1,6 @@
 ---
 title: "首页"
-description: "数据结构、计算机组成原理、高等数学、线性代数与概率论复习笔记。"
+description: "数据结构、计算机组成原理、操作系统、计算机网络、高等数学、线性代数与概率论复习笔记。"
 mode: custom
 ---
 
@@ -20,7 +20,7 @@ mode: custom
       </h1>
 
       <p className="kb-hero__lead">
-        覆盖数据结构、计算机组成原理、高等数学、线性代数与概率论。按章节整理知识，通过目录和搜索快速回顾。
+        覆盖数据结构、计算机组成原理、操作系统、计算机网络、高等数学、线性代数与概率论。按章节整理知识，通过目录和搜索快速回顾。
       </p>
 
       <div className="kb-hero__actions">
@@ -34,11 +34,11 @@ mode: custom
       </div>
 
       <div className="kb-hero__meta" aria-label="知识库概况">
-        <span><strong>34</strong> 章笔记</span>
+        <span><strong>42</strong> 章笔记</span>
         <span className="kb-hero__meta-divider" aria-hidden="true"></span>
-        <span><strong>5</strong> 个科目</span>
+        <span><strong>7</strong> 个科目</span>
         <span className="kb-hero__meta-divider" aria-hidden="true"></span>
-        <span><strong>132</strong> 个知识点</span>
+        <span><strong>165</strong> 个知识点</span>
       </div>
     </div>
 
@@ -67,15 +67,15 @@ mode: custom
             <span className="kb-subject__label">DATA STRUCTURE</span>
             <h3>数据结构</h3>
           </div>
-          <span className="kb-subject__count">7 章</span>
+          <span className="kb-subject__count">8 章</span>
         </div>
 
         <p className="kb-subject__description">
-          从基本概念到线性表、栈与队列、串、树与二叉树、图、排序，建立结构、操作与复杂度之间的联系。
+          从基本概念到线性表、栈与队列、串、树与二叉树、图、查找、排序，建立结构、操作与复杂度之间的联系。
         </p>
 
         <div className="kb-subject__status">
-          已整理 7 章
+          已整理 8 章
         </div>
 
         <div className="kb-chapter-grid">
@@ -102,6 +102,10 @@ mode: custom
           <a className="kb-chapter" href="/data-structure/knowledge-summary/chapter-6">
             <span className="kb-chapter__index">06</span>
             <span className="kb-chapter__name">图</span>
+          </a>
+          <a className="kb-chapter" href="/data-structure/knowledge-summary/chapter-7">
+            <span className="kb-chapter__index">07</span>
+            <span className="kb-chapter__name">查找</span>
           </a>
           <a className="kb-chapter" href="/data-structure/knowledge-summary/chapter-8">
             <span className="kb-chapter__index">08</span>
@@ -180,12 +184,106 @@ mode: custom
         </a>
       </div>
 
+      <div className="kb-subject kb-subject--operating-system">
+        <div className="kb-subject__top">
+          <span className="kb-subject__icon" aria-hidden="true">
+            OS
+          </span>
+          <span className="kb-subject__ordinal">03</span>
+        </div>
+
+        <div className="kb-subject__title-row">
+          <div>
+            <span className="kb-subject__label">OPERATING SYSTEM</span>
+            <h3>操作系统</h3>
+          </div>
+          <span className="kb-subject__count">5 章</span>
+        </div>
+
+        <p className="kb-subject__description">
+          从概念、特征与运行机制出发，理解内核结构、中断与异常、系统调用，深入内存分配、地址转换、虚拟内存与页面置换。
+        </p>
+
+        <div className="kb-subject__status">
+          2 / 5 章已整理
+        </div>
+
+        <div className="kb-chapter-grid">
+          <a className="kb-chapter" href="/operating-system/knowledge-summary/chapter-1">
+            <span className="kb-chapter__index">01</span>
+            <span className="kb-chapter__name">操作系统概述</span>
+          </a>
+          <a className="kb-chapter" href="/operating-system/knowledge-summary/chapter-3">
+            <span className="kb-chapter__index">03</span>
+            <span className="kb-chapter__name">内存管理</span>
+          </a>
+        </div>
+
+        <a className="kb-subject__cta" href="/operating-system/knowledge-summary/chapter-1">
+          打开操作系统
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div className="kb-subject kb-subject--computer-network">
+        <div className="kb-subject__top">
+          <span className="kb-subject__icon" aria-hidden="true">
+            CN
+          </span>
+          <span className="kb-subject__ordinal">04</span>
+        </div>
+
+        <div className="kb-subject__title-row">
+          <div>
+            <span className="kb-subject__label">COMPUTER NETWORK</span>
+            <h3>计算机网络</h3>
+          </div>
+          <span className="kb-subject__count">6 章</span>
+        </div>
+
+        <p className="kb-subject__description">
+          从物理层到传输层，再到应用层的 DNS、FTP、电子邮件与 HTTP，串联协议端口、报文格式和 RTT 计算。
+        </p>
+
+        <div className="kb-subject__status">
+          5 / 6 章已整理
+        </div>
+
+        <div className="kb-chapter-grid">
+          <a className="kb-chapter" href="/computer-network/knowledge-summary/chapter-2">
+            <span className="kb-chapter__index">02</span>
+            <span className="kb-chapter__name">物理层</span>
+          </a>
+          <a className="kb-chapter" href="/computer-network/knowledge-summary/chapter-3">
+            <span className="kb-chapter__index">03</span>
+            <span className="kb-chapter__name">数据链路层</span>
+          </a>
+          <a className="kb-chapter" href="/computer-network/knowledge-summary/chapter-4">
+            <span className="kb-chapter__index">04</span>
+            <span className="kb-chapter__name">网络层</span>
+          </a>
+          <a className="kb-chapter" href="/computer-network/knowledge-summary/chapter-5">
+            <span className="kb-chapter__index">05</span>
+            <span className="kb-chapter__name">传输层</span>
+          </a>
+          <a className="kb-chapter" href="/computer-network/knowledge-summary/chapter-6">
+            <span className="kb-chapter__index">06</span>
+            <span className="kb-chapter__name">应用层</span>
+          </a>
+        </div>
+
+        <a className="kb-subject__cta" href="/computer-network/knowledge-summary/chapter-2">
+          打开计算机网络
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
       <div className="kb-subject kb-subject--linear-algebra">
         <div className="kb-subject__top">
           <span className="kb-subject__icon" aria-hidden="true">
             LA
           </span>
-          <span className="kb-subject__ordinal">03</span>
+          <span className="kb-subject__ordinal">05</span>
         </div>
 
         <div className="kb-subject__title-row">
@@ -242,7 +340,7 @@ mode: custom
           <span className="kb-subject__icon" aria-hidden="true">
             HM
           </span>
-          <span className="kb-subject__ordinal">04</span>
+          <span className="kb-subject__ordinal">06</span>
         </div>
 
         <div className="kb-subject__title-row">
@@ -299,7 +397,7 @@ mode: custom
           <span className="kb-subject__icon" aria-hidden="true">
             PS
           </span>
-          <span className="kb-subject__ordinal">05</span>
+          <span className="kb-subject__ordinal">07</span>
         </div>
 
         <div className="kb-subject__title-row">

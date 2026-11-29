@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="580" viewBox="0 0 900 580" role="img" aria-label="IPv4 首部格式示意图">
+  <defs>
+    <style>
+      .bg { fill: #FCF9F4; }
+      .box { stroke: #C9B49C; stroke-width: 2; }
+      .title { font-family: "PingFang SC", "Noto Sans SC", sans-serif; font-size: 14px; fill: #6B5A48; }
+      .row { font-family: "SFMono-Regular", Menlo, monospace; font-size: 12px; fill: #8A7864; text-anchor: end; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", sans-serif; font-size: 19px; font-weight: 600; fill: #3F342B; text-anchor: middle; }
+      .sub { font-family: "SFMono-Regular", Menlo, monospace; font-size: 14px; fill: #7A6A58; text-anchor: middle; }
+      .note { font-family: "PingFang SC", "Noto Sans SC", sans-serif; font-size: 14px; fill: #6B5A48; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="900" height="580" rx="18"/>
+
+  <text x="110" y="40" class="title">每行 32 bit（4 B）</text>
+  <text x="88" y="40" class="row">字节偏移</text>
+
+  <!-- 第 1 行：版本、首部长度、区分服务、总长度 -->
+  <rect class="box" x="110" y="58" width="90" height="60" rx="6" fill="#F6E3D6"/>
+  <text x="155" y="83" class="label">版本</text>
+  <text x="155" y="102" class="sub">4 bit</text>
+
+  <rect class="box" x="200" y="58" width="90" height="60" rx="6" fill="#F6E3D6"/>
+  <text x="245" y="83" class="label">首部长度</text>
+  <text x="245" y="102" class="sub">4 bit</text>
+
+  <rect class="box" x="290" y="58" width="180" height="60" rx="6" fill="#FBF0DC"/>
+  <text x="380" y="83" class="label">区分服务</text>
+  <text x="380" y="102" class="sub">8 bit</text>
+
+  <rect class="box" x="470" y="58" width="360" height="60" rx="6" fill="#FBF0DC"/>
+  <text x="650" y="83" class="label">总长度</text>
+  <text x="650" y="102" class="sub">16 bit</text>
+
+  <text x="88" y="94" class="row">0</text>
+
+  <!-- 第 2 行：标识、标志、片偏移 -->
+  <rect class="box" x="110" y="126" width="360" height="60" rx="6" fill="#E4EEF6"/>
+  <text x="290" y="151" class="label">标识</text>
+  <text x="290" y="170" class="sub">16 bit</text>
+
+  <rect class="box" x="470" y="126" width="67.5" height="60" rx="6" fill="#DCE8F2"/>
+  <text x="503.75" y="151" class="label">标志</text>
+  <text x="503.75" y="170" class="sub">3 bit</text>
+
+  <rect class="box" x="537.5" y="126" width="292.5" height="60" rx="6" fill="#DCE8F2"/>
+  <text x="683.75" y="151" class="label">片偏移</text>
+  <text x="683.75" y="170" class="sub">13 bit</text>
+
+  <text x="88" y="162" class="row">4</text>
+
+  <!-- 第 3 行：TTL、协议、首部校验和 -->
+  <rect class="box" x="110" y="194" width="180" height="60" rx="6" fill="#E6F0E4"/>
+  <text x="200" y="219" class="label">TTL</text>
+  <text x="200" y="238" class="sub">8 bit</text>
+
+  <rect class="box" x="290" y="194" width="180" height="60" rx="6" fill="#E6F0E4"/>
+  <text x="380" y="219" class="label">协议</text>
+  <text x="380" y="238" class="sub">8 bit</text>
+
+  <rect class="box" x="470" y="194" width="360" height="60" rx="6" fill="#E6F0E4"/>
+  <text x="650" y="219" class="label">首部校验和</text>
+  <text x="650" y="238" class="sub">16 bit</text>
+
+  <text x="88" y="230" class="row">8</text>
+
+  <!-- 第 4 行：源地址 -->
+  <rect class="box" x="110" y="262" width="720" height="60" rx="6" fill="#EFE6F4"/>
+  <text x="470" y="287" class="label">源 IP 地址</text>
+  <text x="470" y="306" class="sub">32 bit</text>
+
+  <text x="88" y="298" class="row">12</text>
+
+  <!-- 第 5 行：目的地址 -->
+  <rect class="box" x="110" y="330" width="720" height="60" rx="6" fill="#EFE6F4"/>
+  <text x="470" y="355" class="label">目的 IP 地址</text>
+  <text x="470" y="374" class="sub">32 bit</text>
+
+  <text x="88" y="366" class="row">16</text>
+
+  <!-- 第 6 行：可选字段与填充 -->
+  <rect x="110" y="398" width="720" height="60" rx="6" fill="#F4F1EB" stroke="#B9A995" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="470" y="423" class="label">可选字段（0～40 B）</text>
+  <text x="470" y="442" class="sub">填充，保证首部按 4 B 对齐</text>
+
+  <text x="88" y="434" class="row">20</text>
+
+  <!-- 底部说明 -->
+  <text x="110" y="492" class="note">标志位：保留（1 bit）｜ DF（1 bit）｜ MF（1 bit）</text>
+  <text x="110" y="518" class="note">首部长度单位 4 B ｜ 总长度单位 1 B ｜ 片偏移单位 8 B</text>
+  <text x="110" y="544" class="note">固定首部 20 B，最长 60 B；选项存在时首部长度大于 20 B</text>
+</svg>
